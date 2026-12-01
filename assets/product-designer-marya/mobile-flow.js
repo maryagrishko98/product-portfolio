@@ -43,16 +43,18 @@
         const endY = target.top - bounds.top + target.height * Number(connection.dataset.flowToY);
         const startX = source.right - bounds.left + Number(connection.dataset.flowStartOffset || 0);
         const endX = target.right - bounds.left + 5;
-        const railX = bounds.width - 12;
-        const topRadius = Math.min(27.893, railX - startX);
-        const bottomRadius = Math.min(20, railX - endX);
+        const wide = flow.classList.contains('mobile-flow--wide');
+        const railX = bounds.width - (wide ? 2 : 12);
+        const topRadius = Math.min(wide ? 12 : 27.893, railX - startX);
+        const bottomRadius = Math.min(wide ? 12 : 20, railX - endX);
         if (topRadius <= 0 || bottomRadius <= 0 || endY - startY < topRadius + bottomRadius) return;
+        const head = wide ? 4 : 6.34;
         const path = document.createElementNS(ns, 'path');
         path.setAttribute('d', `M ${startX} ${startY} H ${railX - topRadius}
           A ${topRadius} ${topRadius} 0 0 1 ${railX} ${startY + topRadius}
           V ${endY - bottomRadius}
           A ${bottomRadius} ${bottomRadius} 0 0 1 ${railX - bottomRadius} ${endY}
-          H ${endX} M ${endX + 6.34} ${endY - 6.34} L ${endX} ${endY} L ${endX + 6.34} ${endY + 6.34}`);
+          H ${endX} M ${endX + head} ${endY - head} L ${endX} ${endY} L ${endX + head} ${endY + head}`);
         path.setAttribute('data-flow-route', `${connection.dataset.flowFrom}:${connection.dataset.flowTo}`);
         svg.append(path);
       });

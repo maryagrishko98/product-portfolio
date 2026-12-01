@@ -1,5 +1,5 @@
 (() => {
-  const links = document.querySelectorAll('.story__art > a');
+  const links = document.querySelectorAll('.story__art > a, .mobile-flow__screen-link');
   if (!links.length) return;
   const viewer = document.createElement('dialog');
   if (typeof viewer.showModal !== 'function') return;

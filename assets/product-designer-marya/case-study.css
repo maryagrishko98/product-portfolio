@@ -510,3 +510,17 @@
   .story--waypoint .story__stats { grid-template-columns: 1fr; }
   .story--waypoint .story__improvements { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 720px) {
+  .story--waypoint .mobile-flow--linked { padding-inline: 20px; }
+  .story--waypoint .mobile-flow__screen-link { display: block; width: 100%; justify-self: center; cursor: zoom-in; }
+  .story--waypoint .mobile-flow__screen-link picture { display: block; width: 100%; }
+  .story--waypoint .story__prototype a { overflow: visible; border-radius: 0; }
+  .story--waypoint .story__prototype span {
+    inset-inline: -12px;
+    bottom: -2px;
+    min-height: 42px;
+    padding-inline: 16px;
+    border-radius: 100px;
+  }
+}
