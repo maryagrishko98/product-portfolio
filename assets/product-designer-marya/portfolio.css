@@ -8,6 +8,10 @@
 :root {
   --page: #1a1919;
   --header: #232222;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
   --white: #f8f8f8;
   --text: #f5f5f5;
   --muted: #918d8d;
@@ -20,34 +24,43 @@
   --title: clamp(32px, 4.4vw, 56px);
   --body-large: clamp(17px, 2vw, 24px);
   --hero-gap: clamp(40px, 6vw, 78px);
-  scroll-padding-top: 96px;
+  scroll-padding-top: calc(96px + var(--safe-area-top));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--text); font-family: Onest, system-ui, sans-serif; }
+/* Match Safari's system-area/overscroll tint to the glass header. */
+html { background: var(--header); }
+body { margin: 0; padding-bottom: var(--safe-area-bottom); background: var(--page); color: var(--text); font-family: Onest, system-ui, sans-serif; }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
 img { display: block; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
 
-.wrap { width: min(var(--container-width), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.wrap {
+  --inset-left: max(var(--gutter), var(--safe-area-left));
+  --inset-right: max(var(--gutter), var(--safe-area-right));
+  width: min(var(--container-width), calc(100% - var(--inset-left) - var(--inset-right)));
+  /* Center within the usable width, including an asymmetric landscape notch. */
+  margin-left: max(var(--inset-left), calc((100% - var(--container-width) + var(--inset-left) - var(--inset-right)) / 2));
+  margin-right: auto;
+}
 .section-title { font-size: var(--title); font-weight: 500; line-height: 1.1; }
 
 .skip-link {
   position: fixed;
   z-index: 20;
-  top: 12px;
-  left: var(--gutter);
+  top: calc(12px + var(--safe-area-top));
+  left: max(var(--gutter), var(--safe-area-left));
   padding: 12px 16px;
   background: var(--white);
   color: var(--case-ink);
   border-radius: 8px;
-  transform: translateY(-160%);
+  transform: translateY(calc(-160% - var(--safe-area-top)));
 }
 .skip-link:focus { transform: none; }
 
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--header); color: var(--white); }
+.site-header { position: sticky; top: 0; z-index: 10; padding-top: var(--safe-area-top); background: var(--header); color: var(--white); }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header {
     /* Figma glass: a 4% white layer and 54px blur. The tint keeps text readable over the cards. */
