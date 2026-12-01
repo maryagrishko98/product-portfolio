@@ -24,6 +24,7 @@
   const minus = viewer.querySelector('[data-zoom-out]');
   const plus = viewer.querySelector('[data-zoom-in]');
   let scale = 1;
+  let previousScroll = 0;
 
   function resize(next) {
     const previous = scale;
@@ -46,6 +47,7 @@
     image.style.width = '1200px';
     minus.disabled = false;
     plus.disabled = false;
+    previousScroll = window.scrollY;
     viewer.showModal();
     document.body.classList.add('has-image-viewer');
     canvas.scrollTo(0, 0);
@@ -54,7 +56,10 @@
   viewer.querySelector('[data-close]').addEventListener('click', () => viewer.close());
   minus.addEventListener('click', () => resize(scale / 1.25));
   plus.addEventListener('click', () => resize(scale * 1.25));
-  viewer.addEventListener('close', () => document.body.classList.remove('has-image-viewer'));
+  viewer.addEventListener('close', () => {
+    document.body.classList.remove('has-image-viewer');
+    window.scrollTo(0, previousScroll);
+  });
   const mobile = matchMedia('(max-width: 720px)');
   mobile.addEventListener('change', () => { if (!mobile.matches && viewer.open) viewer.close(); });
 })();
