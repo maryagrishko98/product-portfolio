@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#232222">
   <meta name="description" content="Портфолио продуктового дизайнера: кейсы, UI-концепции, навыки и&nbsp;образование.">
   <title>Мария Гришко — продуктовый дизайнер</title>
-  <link rel="stylesheet" href="assets/product-designer-marya/portfolio.css?v=safe-area-20261201">
+  <link rel="stylesheet" href="assets/product-designer-marya/portfolio.css?v=mobile-20261201b">
   <script defer src="assets/product-designer-marya/hover-preview.js"></script>
   <style>
     .hero { padding-top: var(--hero-gap); text-align: center; color: var(--white); }
@@ -275,6 +275,7 @@
       background: #272626;
     }
     .motion__copy { max-width: 540px; }
+    .motion__mobile-break { display: none; }
     .motion__copy h2 {
       max-width: 462px;
       font-size: clamp(24px, 2.6vw, 32px);
@@ -370,6 +371,7 @@
     }
 
     @media (max-width: 720px) {
+      .motion__mobile-break { display: initial; }
       .hero__contacts a, .hero__email, .hero__cv { min-width: 0; }
       .hero__contacts { gap: 16px; }
       .skills { grid-template-columns: 1fr; gap: 32px; }
@@ -419,8 +421,8 @@
       <p class="site-header__location"><img src="assets/product-designer-marya/location.svg" width="28" height="28" alt="">Москва</p>
       <p class="site-header__name">Мария Гришко</p>
       <nav class="site-header__links" aria-label="Контакты">
-        <span class="header-pill header-pill--cv">CV<img src="assets/product-designer-marya/cv-arrow.svg" alt=""></span>
-        <a class="header-pill header-pill--telegram" href="https://t.me/MaryGrishko" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG<img src="assets/product-designer-marya/telegram.svg" width="24" height="24" alt=""></a>
+        <span class="header-pill header-pill--cv">CV<picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cv-arrow-mobile.svg"><img src="assets/product-designer-marya/cv-arrow.svg" alt=""></picture></span>
+        <a class="header-pill header-pill--telegram" href="https://t.me/MaryGrishko" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG<picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/telegram-mobile.svg"><img src="assets/product-designer-marya/telegram.svg" width="24" height="24" alt=""></picture></a>
       </nav>
     </div>
   </header>
@@ -444,7 +446,7 @@
         <article class="case case--vkusmil">
           <a class="case__body" href="vkusmil-case.html" aria-labelledby="vkusmil-title" data-hover-preview>
             <div class="case__copy">
-              <h2 class="case__title" id="vkusmil-title">Как объяснить сложный продукт через&nbsp;интерфейс</h2>
+              <h2 class="case__title" id="vkusmil-title">Как объяснить сложный продукт через интерфейс</h2>
               <p class="case__subtitle">«Конструктор меню» от&nbsp;ВкусМил</p>
               <ul class="case__tags" aria-label="Темы проекта">
                 <li>В2С</li><li>Отрисовка UI приложения</li><li>FoodTech</li><li>UX‑аудит</li>
@@ -589,7 +591,7 @@
 
   <footer class="wrap motion">
     <div class="motion__copy">
-      <h2>Тут можно посмотреть мое портфолио по&nbsp;графическому и&nbsp;моушн‑дизайну</h2>
+      <h2>Тут можно посмотреть <br class="motion__mobile-break">мое портфолио по&nbsp;графическому и&nbsp;моушн‑дизайну</h2>
       <p>Диджитал баннеры, наружная реклама, айдентика и&nbsp;другое</p>
     </div>
     <div class="motion__action">

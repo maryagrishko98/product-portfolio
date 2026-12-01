@@ -28,8 +28,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-/* Match Safari's system-area/overscroll tint to the glass header. */
-html { background: var(--header); }
+/* The exposed area below the page must match the page, not the header. */
+html { background: var(--page); }
 body { margin: 0; padding-bottom: var(--safe-area-bottom); background: var(--page); color: var(--text); font-family: Onest, system-ui, sans-serif; }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
@@ -96,6 +96,7 @@ a { color: inherit; }
 .header-pill--cv { background: var(--pink); gap: 9px; }
 .header-pill--telegram { background: #5a5355; }
 .header-pill--telegram img { max-width: 20px; height: auto; }
+.header-pill picture { display: block; flex: none; }
 
 @media (hover: hover) {
   .header-pill--telegram:hover { background: #6a6264; }
@@ -107,8 +108,10 @@ a { color: inherit; }
 
 @media (max-width: 720px) {
   :root { --title: clamp(30px, 6.4vw, 42px); }
-  .site-header__inner { font-size: clamp(15px, 2.8vw, 17px); padding-block: 12px; }
-  .header-pill { min-height: 40px; padding-inline: 10px; }
+  .site-header__inner { min-height: 64px; font-size: clamp(15px, 2.8vw, 17px); padding-block: 12px; }
+  .header-pill { position: relative; min-width: 78px; min-height: 40px; padding: 4px 14px; }
+  .header-pill picture, .header-pill picture img { width: 20px; height: 20px; object-fit: contain; }
+  .header-pill--telegram::before { content: ""; position: absolute; inset: -2px 0; }
 }
 
 @media (max-width: 460px) {
@@ -117,7 +120,7 @@ a { color: inherit; }
   .site-header__location { grid-area: 2 / 1; font-size: 13px; gap: 4px; }
   .site-header__location img { max-width: 16px; }
   .site-header__links { grid-area: 1 / 2 / 3; }
-  .header-pill { min-height: 44px; }
+  .header-pill { min-height: 40px; }
 }
 
 @media (prefers-contrast: more) {
