@@ -12,10 +12,10 @@
     </div>
     <div class="image-viewer__tools">
       <button type="button" data-zoom-out aria-label="Уменьшить изображение">−</button>
-      <p>Двигайте схему в&nbsp;стороны<br>или меняйте масштаб</p>
+      <p>Двигайте изображение в&nbsp;стороны<br>или меняйте масштаб</p>
       <button type="button" data-zoom-in aria-label="Увеличить изображение">+</button>
     </div>
-    <div class="image-viewer__canvas" tabindex="0" aria-label="Увеличенная схема; можно прокручивать">
+    <div class="image-viewer__canvas" tabindex="0" aria-label="Увеличенное изображение; можно прокручивать">
       <img alt="">
     </div>`;
   document.body.append(viewer);
