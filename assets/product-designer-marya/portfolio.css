@@ -107,6 +107,10 @@ a { color: inherit; }
 }
 
 @media (max-width: 720px) {
+  .site-header__location { display: none; }
+  .site-header__inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .site-header__name { justify-self: start; }
+  .site-header__links { grid-column: 2; }
   :root { --title: clamp(30px, 6.4vw, 42px); }
   .site-header__inner { min-height: 64px; font-size: clamp(15px, 2.8vw, 17px); padding-block: 12px; }
   .header-pill { position: relative; min-width: 78px; min-height: 40px; padding: 4px 14px; }
@@ -119,7 +123,7 @@ a { color: inherit; }
   .site-header__name { grid-area: 1 / 1; font-size: 16px; font-weight: 500; white-space: normal; }
   .site-header__location { grid-area: 2 / 1; font-size: 13px; gap: 4px; }
   .site-header__location img { max-width: 16px; }
-  .site-header__links { grid-area: 1 / 2 / 3; }
+  .site-header__links { grid-area: 1 / 2; }
   .header-pill { min-height: 40px; }
 }
 

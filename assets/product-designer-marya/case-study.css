@@ -117,6 +117,47 @@
 .story__art img { width: 100%; height: auto; }
 .story__art a:hover { cursor: zoom-in; }
 .story__zoom-hint { display: none; }
+.story__static-mobile { display: none; }
+.story__mobile-art { display: none; }
+
+@media (max-width: 720px) {
+  .story__art--vertical-mobile > a { display: none; }
+  .story__mobile-art { display: grid; gap: 28px; }
+  .mobile-flow {
+    display: grid;
+    gap: 28px;
+    padding: 24px 20px;
+    border-radius: var(--panel-radius);
+    background: #272626;
+  }
+  .story .mobile-flow__label {
+    justify-self: center;
+    max-width: 100%;
+    padding: 10px 24px;
+    border-radius: 100px;
+    background: #423f40;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .story .mobile-flow__label--after { background: var(--pink); }
+  .mobile-flow__step { display: grid; gap: 20px; min-width: 0; }
+  .mobile-flow__step + .mobile-flow__step { padding-top: 28px; border-top: 1px solid #ffffff14; }
+  .mobile-flow__step > picture { display: block; width: min(100%, 300px); justify-self: center; }
+  .mobile-flow__screen { display: block; width: 100%; height: auto; }
+  .mobile-flow__notes { display: grid; gap: 10px; }
+  .story .mobile-flow__note {
+    margin: 0;
+    padding: 16px;
+    border-radius: 16px;
+    background: #343232;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .story .mobile-flow__note--pink { background: #512e3e; }
+}
 .has-image-viewer { overflow: hidden; }
 .image-viewer {
   position: fixed;
@@ -307,6 +348,8 @@
 .story--vkusmil .story__grid--plain { column-gap: var(--gap); }
 .story--vkusmil .story__panel p { text-wrap: pretty; letter-spacing: -.01em; }
 @media (max-width: 720px) {
+  .story__art--static-mobile > a { display: none; }
+  .story__art--static-mobile > .story__static-mobile { display: block; }
   .story__title-break { display: none; }
   .story--vkusmil .story__panel p { text-wrap: wrap; }
   .story--vkusmil .story__details > :last-child p { letter-spacing: -.02em; }
