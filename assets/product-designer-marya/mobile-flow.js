@@ -41,7 +41,9 @@
         // grows with the layout. Stroke, radii and arrowhead remain in CSS pixels.
         const startY = source.top - bounds.top + source.height * Number(connection.dataset.flowFromY);
         const endY = target.top - bounds.top + target.height * Number(connection.dataset.flowToY);
-        const startX = source.right - bounds.left + Number(connection.dataset.flowStartOffset || 0);
+        const startX = connection.dataset.flowFromX
+          ? source.left - bounds.left + source.width * Number(connection.dataset.flowFromX)
+          : source.right - bounds.left + Number(connection.dataset.flowStartOffset || 0);
         const endX = target.right - bounds.left + 5;
         const wide = flow.classList.contains('mobile-flow--wide');
         const railX = bounds.width - (wide ? 2 : 12);

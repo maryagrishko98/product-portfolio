@@ -219,7 +219,8 @@
   min-width: 44px;
   min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid #ffffff30;
+  border: 0;
+  outline: none;
   border-radius: 100px;
   background: #322e30;
   color: var(--text);
@@ -524,3 +525,5 @@
     border-radius: 100px;
   }
 }
+
+.image-viewer button:focus-visible { filter: brightness(1.2); }

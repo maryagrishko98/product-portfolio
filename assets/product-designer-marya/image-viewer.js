@@ -7,7 +7,7 @@
   viewer.setAttribute('aria-label', 'Просмотр схемы');
   viewer.innerHTML = `
     <div class="image-viewer__header">
-      <p>Схема крупно</p>
+      <p>Просмотр изображения</p>
       <button type="button" data-close autofocus>Закрыть</button>
     </div>
     <div class="image-viewer__tools">
@@ -43,6 +43,9 @@
     event.preventDefault();
     image.src = link.href;
     image.alt = link.querySelector('img').alt;
+    const title = link.dataset.viewerTitle || image.alt;
+    viewer.querySelector('.image-viewer__header p').textContent = title;
+    viewer.setAttribute('aria-label', title);
     scale = 1;
     image.style.width = '1200px';
     minus.disabled = false;
