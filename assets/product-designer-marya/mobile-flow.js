@@ -2,6 +2,7 @@
   const flows = [...document.querySelectorAll('.mobile-flow')]
     .filter(flow => flow.querySelector('[data-flow-from]'));
   if (!flows.length) return;
+  flows.forEach(flow => flow.classList.add('mobile-flow--linked'));
   const mobile = matchMedia('(max-width: 720px)');
   const ns = 'http://www.w3.org/2000/svg';
   const overlays = new WeakMap();
@@ -36,17 +37,23 @@
         if (!from || !to) return;
         const source = from.querySelector('.mobile-flow__screen').getBoundingClientRect();
         const target = to.querySelector('.mobile-flow__screen').getBoundingClientRect();
-        // Only bridge the empty gap. Both ends stay 8px outside the images and captions.
-        const startY = from.getBoundingClientRect().bottom - bounds.top + 8;
-        const endY = target.top - bounds.top - 8;
-        if (endY - startY < 12) return;
-        const ratio = Number(connection.dataset.flowX);
-        const startX = source.left - bounds.left + source.width * ratio;
-        const endX = target.left - bounds.left + target.width * ratio;
-        const middleY = (startY + endY) / 2;
+        // A rounded hook based on Vector 2505.svg: only the straight middle
+        // grows with the layout. Stroke, radii and arrowhead remain in CSS pixels.
+        const startY = source.top - bounds.top + source.height * Number(connection.dataset.flowFromY);
+        const endY = target.top - bounds.top + target.height * Number(connection.dataset.flowToY);
+        const startX = source.right - bounds.left + Number(connection.dataset.flowStartOffset || 0);
+        const endX = target.right - bounds.left + 5;
+        const railX = bounds.width - 12;
+        const topRadius = Math.min(27.893, railX - startX);
+        const bottomRadius = Math.min(20, railX - endX);
+        if (topRadius <= 0 || bottomRadius <= 0 || endY - startY < topRadius + bottomRadius) return;
         const path = document.createElementNS(ns, 'path');
-        path.setAttribute('d', `M ${startX} ${startY} C ${startX} ${middleY} ${endX} ${middleY} ${endX} ${endY}`);
-        path.setAttribute('data-flow-route', 'true');
+        path.setAttribute('d', `M ${startX} ${startY} H ${railX - topRadius}
+          A ${topRadius} ${topRadius} 0 0 1 ${railX} ${startY + topRadius}
+          V ${endY - bottomRadius}
+          A ${bottomRadius} ${bottomRadius} 0 0 1 ${railX - bottomRadius} ${endY}
+          H ${endX} M ${endX + 6.34} ${endY - 6.34} L ${endX} ${endY} L ${endX + 6.34} ${endY + 6.34}`);
+        path.setAttribute('data-flow-route', `${connection.dataset.flowFrom}:${connection.dataset.flowTo}`);
         svg.append(path);
       });
     });

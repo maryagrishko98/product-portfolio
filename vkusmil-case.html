@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#232222" media="(min-width: 721px)">
   <title>ВкусМил: конструктор меню — Мария Гришко</title>
   <link rel="stylesheet" href="assets/product-designer-marya/portfolio.css?v=mobile-20261201e">
-  <link rel="stylesheet" href="assets/product-designer-marya/case-study.css?v=comparison-20261201">
+  <link rel="stylesheet" href="assets/product-designer-marya/case-study.css?v=hooks-20261201">
   <script src="assets/product-designer-marya/image-viewer.js" defer></script>
-  <script src="assets/product-designer-marya/mobile-flow.js?v=20261201b" defer></script>
+  <script src="assets/product-designer-marya/mobile-flow.js?v=hooks-20261201" defer></script>
 </head>
 <body>
   <!-- Figma: фрейм 96:943 -->
@@ -106,7 +106,7 @@
           <p class="mobile-flow__note">После добавления сета пользователь сразу попадал в корзину, хотя это не соответствовало условиям заказа</p>
           </div>
           </div>
-          <span class="mobile-flow__connection" data-flow-from="audit-sets" data-flow-to="audit-cart" aria-hidden="true" data-flow-x="0.76"></span>
+          <span class="mobile-flow__connection" data-flow-from="audit-sets" data-flow-to="audit-cart" data-flow-from-y="0.94" data-flow-to-y="0.34" data-flow-start-offset="-10" aria-hidden="true"></span>
           </section>
           </div></figure>
       </section>
@@ -144,7 +144,7 @@
               <span class="story__zoom-hint">Увеличить схему</span>
             </a>
           <div class="story__mobile-art">
-          <section class="mobile-flow">
+          <section class="mobile-flow mobile-flow--pair">
           <div class="mobile-flow__step" data-flow-screen="ux-menu">
           <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/ux-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="274" height="587" alt="Список рационов до изменений" loading="lazy"></picture>
           </div>
@@ -239,8 +239,8 @@
           <p class="mobile-flow__note">«Нет, спасибо» — пользователь попадает в корзину с пустым рационом</p>
           </div>
           </div>
-          <span class="mobile-flow__connection" data-flow-from="first-before-menu" data-flow-to="first-before-days" aria-hidden="true" data-flow-x="0.5"></span>
-          <span class="mobile-flow__connection" data-flow-from="first-before-days" data-flow-to="first-before-modal" aria-hidden="true" data-flow-x="0.5"></span>
+          <span class="mobile-flow__connection" data-flow-from="first-before-menu" data-flow-to="first-before-days" data-flow-from-y="0.9" data-flow-to-y="0.1" data-flow-start-offset="-10" aria-hidden="true"></span>
+          <span class="mobile-flow__connection" data-flow-from="first-before-days" data-flow-to="first-before-modal" data-flow-from-y="0.86" data-flow-to-y="0.08" data-flow-start-offset="-10" aria-hidden="true"></span>
           </section>
           </div></figure>
           <figure class="story__art story__art--vertical-mobile">
@@ -265,7 +265,7 @@
           <p class="mobile-flow__note">Добавила кнопку быстрого перехода в корзину</p>
           </div>
           </div>
-          <span class="mobile-flow__connection" data-flow-from="first-after-menu" data-flow-to="first-after-sets" aria-hidden="true" data-flow-x="0.5"></span>
+
           </section>
           </div></figure>
         </div>
@@ -497,7 +497,7 @@
           <p class="mobile-flow__note">При нажатии на акцентную кнопку открывается индивидуальное меню на все дни, которое собрал пользователь</p>
           </div>
           </div>
-          <span class="mobile-flow__connection" data-flow-from="final-cart" data-flow-to="final-menu" aria-hidden="true" data-flow-x="0.5"></span>
+          <span class="mobile-flow__connection" data-flow-from="final-cart" data-flow-to="final-menu" data-flow-from-y="0.69" data-flow-to-y="0.13" data-flow-start-offset="8" aria-hidden="true"></span>
           </section>
           </div></figure>
         <p class="story__rule">В&nbsp;результате финальный сценарий получил:</p>

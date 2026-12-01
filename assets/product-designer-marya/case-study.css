@@ -144,9 +144,16 @@
   }
   .story .mobile-flow__label--after { background: var(--pink); }
   .mobile-flow__step { display: grid; gap: 20px; min-width: 0; }
-  .mobile-flow__step + .mobile-flow__step { padding-top: 20px; }
+  .mobile-flow__step + .mobile-flow__step { padding-top: 8px; }
   .mobile-flow__step > picture { display: block; width: min(100%, 300px); justify-self: center; }
   .mobile-flow__screen { display: block; width: 100%; height: auto; }
+  .mobile-flow--linked { padding-inline: 18px; }
+  .mobile-flow--linked .mobile-flow__step > picture { width: min(calc(100% - 48px), 300px); }
+  .mobile-flow--wide .mobile-flow__step > picture { width: 100%; }
+  .mobile-flow--wide.mobile-flow--linked .mobile-flow__step > picture { width: calc(100% - 48px); }
+  .mobile-flow--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mobile-flow--pair .mobile-flow__step + .mobile-flow__step { padding-top: 0; }
+
   .mobile-flow__notes { display: grid; gap: 10px; }
   .mobile-flow__connection { display: none; }
   .mobile-flow__arrows {
@@ -163,7 +170,7 @@
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
-    stroke-linecap: butt;
+    stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
