@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио продуктового дизайнера: кейсы, UI-концепции, навыки и&nbsp;образование.">
+  <title>Мария Гришко — продуктовый дизайнер</title>
+  <link rel="stylesheet" href="assets/product-designer-marya/portfolio.css">
+  <script defer src="assets/product-designer-marya/hover-preview.js"></script>
+  <style>
+    .hero { padding-top: var(--hero-gap); text-align: center; color: var(--white); }
+    .hero__portrait {
+      width: clamp(132px, 20vw, 246px);
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      margin-inline: auto;
+    }
+    .hero h1 { margin-top: clamp(24px, 3.5vw, 40px); }
+    .hero__description {
+      max-width: 1118px;
+      margin: clamp(16px, 2.3vw, 28px) auto 0;
+      font-size: var(--body-large);
+      line-height: 1.3333;
+    }
+    .hero__contacts {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(10px, 2vw, 24px);
+      margin-top: clamp(24px, 3.4vw, 44px);
+      color: var(--pink);
+      font-size: var(--body-large);
+      line-height: 1.1667;
+    }
+    .hero__contacts a { min-width: 137px; text-decoration: none; }
+    .hero__email { min-width: 98px; }
+    .hero__cv { min-width: 67px; }
+
+    .cases {
+      display: grid;
+      gap: clamp(20px, 3.8vw, 48px);
+      margin-top: var(--hero-gap);
+      container-type: inline-size;
+    }
+    .case {
+      --u: calc(100cqw / 1297);
+      --copy-inset: 72;
+      overflow: hidden;
+      border-radius: clamp(22px, 3vw, 40px);
+      background: var(--white);
+      color: var(--case-ink);
+    }
+    .case--waypoint { --tablet-left: 477.1; }
+    .case:focus-within { outline: 3px solid var(--pink); outline-offset: 5px; }
+    .case__body { position: relative; display: block; aspect-ratio: 1297 / 674; text-decoration: none; }
+    .case__copy {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      height: 100%;
+      padding: calc(49 * var(--u)) calc(var(--copy-inset) * var(--u)) calc(54 * var(--u));
+    }
+    .case__title { font-size: calc(56 * var(--u)); font-weight: 600; line-height: 1.142857; }
+    .case--vkusmil .case__title { max-width: calc(544 * var(--u)); }
+    .case__subtitle {
+      margin-top: calc(32 * var(--u));
+      color: #9f9f9f;
+      font-size: calc(32 * var(--u));
+      font-weight: 500;
+      line-height: 1.1875;
+    }
+    .case--vkusmil .case__subtitle { max-width: calc(312 * var(--u)); }
+    .case--waypoint .case__subtitle {
+      max-width: calc((var(--tablet-left) - var(--copy-inset) - 42) * var(--u));
+    }
+    .case__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8 * var(--u));
+      width: max(218px, calc(350 * var(--u)));
+      margin-top: auto;
+      margin-left: calc(2 * var(--u));
+    }
+    .case--waypoint .case__tags { width: max(196px, calc(350 * var(--u))); }
+    .case__tags li {
+      padding: calc(8 * var(--u)) calc(16 * var(--u)) calc(7 * var(--u));
+      border-radius: 100px;
+      background: var(--tag-light);
+      color: var(--pink);
+      font-size: max(12px, calc(16 * var(--u)));
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .case__tags li:first-child { background: var(--pink); color: var(--white); }
+
+    /* These layers follow the screen and device positions in the Figma cards. */
+    .case__art { position: absolute; inset: 0; pointer-events: none; }
+    .case__motion { display: none; }
+    @media (min-width: 768px) {
+      .case--vkusmil .case__body { aspect-ratio: 1298 / 674; }
+      .case--vkusmil .case__art { display: none; }
+      .case__motion {
+        position: absolute;
+        inset: 0;
+        display: block;
+        pointer-events: none;
+        background: var(--white) url("assets/product-designer-marya/vkusmil-hover-poster.webp") center / 100% 100% no-repeat;
+      }
+      .case--waypoint .case__body { aspect-ratio: 1296 / 674; }
+      .case--waypoint .case__line { display: block; white-space: nowrap; }
+      .case--waypoint .case__subtitle { max-width: none; }
+      .case--waypoint .case__art { display: none; }
+      .case--waypoint .case__motion {
+        background-image: url("assets/product-designer-marya/cases/waypoint/cover-video-02case-poster.png");
+      }
+      .case__motion video { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+      .case__motion video.is-visible { opacity: 1; }
+    }
+    .mockup {
+      position: absolute;
+      left: calc(var(--device-left) * var(--u));
+      bottom: 0;
+      width: calc(var(--device-width) * var(--u));
+      overflow: hidden;
+    }
+    .mockup__device { width: 100%; height: auto; }
+    .mockup__viewport {
+      position: absolute;
+      top: var(--screen-top);
+      bottom: 0;
+      left: var(--screen-left);
+      width: var(--screen-width);
+      overflow: hidden;
+      border-radius: var(--screen-corners);
+    }
+    .mockup__screen {
+      position: absolute;
+      top: var(--image-top, 0%);
+      left: var(--image-left, 0%);
+      width: var(--image-width, 100%);
+      height: auto;
+    }
+    .mockup--vkusmil {
+      --device-left: 752.4;
+      --device-width: 388;
+      --screen-left: 6.701%;
+      --screen-top: 4.120%;
+      --screen-width: 86.864%;
+      --screen-corners: 15% 15% 0 0 / 8.35% 8.35% 0 0;
+    }
+    .mockup--waypoint {
+      --device-left: var(--tablet-left);
+      --device-width: 735;
+      --screen-left: 4.082%;
+      --screen-top: 6.473%;
+      --screen-width: 91.70%;
+      --screen-corners: 2.5% 2.5% 0 0 / 4.05% 4.05% 0 0;
+      --image-left: -2.01%;
+      --image-top: -1.01%;
+      --image-width: 102.44%;
+    }
+    .mockup--concept-phone {
+      --device-left: 73.27;
+      --device-width: 271;
+      --screen-left: 6.64%;
+      --screen-top: 4.37%;
+      --screen-width: 86.70%;
+      --screen-corners: 14.5% 14.5% 0 0 / 8.5% 8.5% 0 0;
+    }
+    .mockup--concept-tablet {
+      --device-left: 376.62;
+      --device-width: 845;
+      --screen-left: 4.142%;
+      --screen-top: 6.31%;
+      --screen-width: 91.72%;
+      --screen-corners: 2.1% 2.1% 0 0 / 3.3% 3.3% 0 0;
+      --image-left: -2.01%;
+      --image-top: -2.68%;
+      --image-width: 102.58%;
+    }
+    .case__pointer { position: absolute; height: auto; }
+    .case__pointer--hand { top: calc(386.05 * var(--u)); left: calc(1150 * var(--u)); width: calc(59 * var(--u)); }
+    .case__pointer--arrow {
+      top: calc(533.5 * var(--u));
+      left: calc(1103.5 * var(--u));
+      width: calc(51.077 * var(--u));
+      transform: rotate(10.02deg);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(24px, 4vw, 64px);
+      row-gap: 24px;
+      margin-top: clamp(56px, 8vw, 108px);
+    }
+    .skills .section-title { line-height: .94643; letter-spacing: -.018em; }
+    .skills__group { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .skills__list {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      margin-top: 16px;
+    }
+    .skill { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px 4px; align-content: start; align-items: center; }
+    .skill h3 { font-size: var(--body-large); font-weight: 600; line-height: 1.1667; }
+    .skill p { grid-column: 2; color: var(--muted); font-size: clamp(16px, 1.65vw, 20px); line-height: 1.4; letter-spacing: -.01em; text-wrap: pretty; }
+
+    .education { margin-top: clamp(56px, 6.5vw, 84px); }
+    .education .section-title, .about { text-align: center; }
+    .education__list {
+      display: grid;
+      gap: clamp(28px, 4.8vw, 64px);
+      max-width: 1091px;
+      margin: clamp(28px, 4.8vw, 64px) auto 0;
+    }
+    .education__row {
+      display: grid;
+      grid-template-columns: minmax(140px, 208px) minmax(0, 1fr);
+      gap: clamp(20px, 3.3vw, 40px);
+    }
+    .education__row dt, .education__program {
+      font-size: clamp(22px, 2.65vw, 32px);
+      font-weight: 600;
+      line-height: 1.1875;
+    }
+    .education__row dt { text-align: right; white-space: nowrap; }
+    .education__row dt span { font-weight: 400; }
+    .education__school {
+      max-width: 786px;
+      margin-top: clamp(8px, 1.4vw, 16px);
+      color: var(--muted);
+      font-size: var(--body-large);
+      line-height: 1.3333;
+    }
+
+    .about { margin-top: clamp(56px, 8vw, 102px); }
+    .about p { margin-top: clamp(16px, 2.3vw, 28px); font-size: var(--body-large); line-height: 1.3333; }
+
+    .polaroids {
+      position: relative;
+      width: min(var(--container-width), calc(100% - 2 * var(--gutter)));
+      aspect-ratio: 1457 / 695.45;
+      margin: clamp(24px, 4vw, 48px) auto 0;
+    }
+    .polaroid {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      width: 27.454%;
+      aspect-ratio: 4 / 5;
+      background: var(--text);
+      box-shadow: 0 12px 44px #0003;
+      transform: rotate(var(--angle));
+    }
+    .polaroid--rome { --x: 3.355%; --y: 11.795%; --angle: -12.36deg; }
+    .polaroid--cat { --x: 34.129%; --y: 23.255%; --angle: 11.06deg; }
+    .polaroid--concert { --x: 69.560%; --y: 4.772%; --angle: -10.85deg; }
+    .polaroid img { position: absolute; top: 6.4%; left: 9%; width: 82%; height: 69%; object-fit: cover; }
+
+    .motion {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: clamp(20px, 2.5vw, 36px);
+      margin-top: clamp(40px, 5.4vw, 67.46px);
+      margin-bottom: clamp(56px, 9.5vw, 183px);
+      padding: clamp(24px, 4.3vw, 51px) clamp(24px, 6.4vw, 81px) clamp(24px, 4.4vw, 54px) clamp(24px, 4.3vw, 51px);
+      border: 1px solid #ffffff1f;
+      border-radius: clamp(24px, 3.3vw, 40px);
+      background: #272626;
+    }
+    .motion__copy { max-width: 540px; }
+    .motion__copy h2 {
+      max-width: 462px;
+      font-size: clamp(24px, 2.6vw, 32px);
+      font-weight: 600;
+      line-height: 1.1875;
+    }
+    .motion__copy p { margin-top: clamp(12px, 2vw, 24px); color: #ffffff80; font-size: var(--body-large); line-height: 1.3333; }
+    .motion__action {
+      display: flex;
+      align-items: flex-end;
+      justify-self: end;
+      max-width: 100%;
+      min-width: 0;
+      gap: clamp(28px, 3vw, 48px);
+    }
+    .motion__curve {
+      flex: 0 1 clamp(126px, 14vw, 225px);
+      width: clamp(126px, 14vw, 225px);
+      min-width: 0;
+      height: auto;
+      transform: translateY(-38px);
+      pointer-events: none;
+    }
+    .motion__link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      gap: 12px;
+      min-height: 48px;
+      padding: 8px 24px;
+      border-radius: 100px;
+      background: var(--pink);
+      font-size: var(--body-large);
+      font-weight: 500;
+      line-height: 1.1;
+      text-decoration: none;
+    }
+
+    @media (hover: hover) {
+      .hero__contacts a:hover { color: #ff87c3; -webkit-text-stroke: .25px currentColor; }
+      .motion__link:hover { background: #d92b83; -webkit-text-stroke: .25px currentColor; }
+    }
+
+    @media (max-width: 1700px) {
+      .desktop-break { display: none; }
+    }
+
+    @media (760px < width <= 1366px) {
+      .motion { align-items: start; row-gap: clamp(12px, 2vw, 24px); }
+      .motion__copy { display: contents; }
+      .motion__copy h2 { grid-column: 1; }
+      .motion__copy p { grid-area: 2 / 1; margin-top: 0; }
+      .motion__action { grid-area: 2 / 2; flex-direction: column; gap: 18px; }
+      .motion__curve {
+        flex: none;
+        align-self: center;
+        width: clamp(96px, 13vw, 160px);
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .motion { grid-template-columns: minmax(0, 1fr); }
+      .motion__curve { display: none; }
+      .motion__action { justify-self: start; }
+    }
+
+    @container (max-width: 600px) {
+      .case__body { aspect-ratio: auto; }
+      .case__copy { height: auto; padding: clamp(22px, 6.3cqw, 40px); }
+      .case__title { font-size: clamp(26px, 5.5cqw, 40px); }
+      .case--vkusmil .case__title, .case--vkusmil .case__subtitle, .case--waypoint .case__subtitle { max-width: none; }
+      .case__subtitle { margin-top: 12px; font-size: clamp(17px, 3.3cqw, 24px); }
+      .case__tags, .case--waypoint .case__tags { width: min(100%, 340px); margin: 20px 0 0; gap: 6px; }
+      .case__tags li { padding: 5px 10px; font-size: clamp(13px, 2.5cqw, 16px); }
+      .case__art { position: relative; inset: auto; }
+      .case--vkusmil .case__art { --art-width: min(55cqw, 270px); height: calc(var(--art-width) * 631 / 388); }
+      .case--waypoint .case__art { --art-width: min(91cqw, 610px); height: calc(var(--art-width) * 448 / 735); }
+      .mockup--vkusmil, .mockup--waypoint { left: 50%; width: var(--art-width); transform: translateX(-50%); }
+      .case__pointer--hand { top: 56%; left: min(82%, calc(50% + var(--art-width) / 2 + 6px)); width: min(10cqw, 48px); }
+      .case__pointer--arrow { top: 55%; left: auto; right: 10%; width: min(8cqw, 46px); }
+      .case--concepts .case__art { --art-width: 68cqw; height: calc(var(--art-width) * 523 / 845); }
+      .mockup--concept-tablet { left: 29%; width: var(--art-width); }
+      .mockup--concept-phone { left: 4%; width: 22cqw; }
+    }
+
+    @media (720px < width <= 960px) {
+      .skills { grid-template-columns: 1fr; gap: 32px; }
+      .skills__group { grid-row: auto; grid-template-rows: auto auto; }
+      .skills__list { grid-row: auto; grid-template-rows: none; gap: 24px; }
+    }
+
+    @media (max-width: 720px) {
+      .hero__contacts a, .hero__email, .hero__cv { min-width: 0; }
+      .hero__contacts { gap: 16px; }
+      .skills { grid-template-columns: 1fr; gap: 32px; }
+      .skills__group { grid-row: auto; grid-template-rows: auto auto; }
+      .skills .section-title { line-height: 1.1; letter-spacing: -.5px; }
+      .skills__list { grid-row: auto; grid-template-rows: none; margin-top: 16px; gap: 24px; }
+      .skill { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 8px; }
+      .skill img { max-width: 32px; height: auto; }
+      .education__row { grid-template-columns: 1fr; gap: 8px; }
+      .education__row dt { text-align: left; color: var(--muted); font-size: 16px; }
+    }
+
+    @media (max-width: 580px) {
+      .polaroids {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 16px;
+        align-items: start;
+        justify-items: center;
+        width: min(420px, calc(100% - 2 * var(--gutter)));
+        aspect-ratio: auto;
+        padding: 14px 12px;
+      }
+      .polaroid { position: relative; inset: auto; width: min(100%, 175px); }
+      .polaroid--cat { margin-top: 18px; }
+      .polaroid--concert { grid-column: 1 / -1; margin-top: -6px; }
+    }
+
+    @media (max-width: 460px) {
+      .hero__description { text-wrap: pretty; }
+      .motion__link { gap: 6px; padding-inline: 14px; }
+      .motion__link img { max-width: 20px; height: auto; }
+    }
+
+    @media (prefers-contrast: more) {
+      .case__subtitle { color: #625e60; }
+      .case__tags li { color: #86154f; }
+      .case__tags li:first-child, .motion__link { color: #231820; }
+      .skill p, .education__school, .motion__copy p { color: #ddd7d9; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">К&nbsp;основному содержимому</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <p class="site-header__location"><img src="assets/product-designer-marya/location.svg" width="28" height="28" alt="">Москва</p>
+      <p class="site-header__name">Мария Гришко</p>
+      <nav class="site-header__links" aria-label="Контакты">
+        <span class="header-pill header-pill--cv">CV<img src="assets/product-designer-marya/cv-arrow.svg" alt=""></span>
+        <a class="header-pill header-pill--telegram" href="https://t.me/MaryGrishko" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG<img src="assets/product-designer-marya/telegram.svg" width="24" height="24" alt=""></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="intro-title">
+      <img class="hero__portrait" src="assets/product-designer-marya/portrait.png" width="492" height="492" alt="Мария Гришко" fetchpriority="high">
+      <h1 class="section-title" id="intro-title">Привет, я — Маша!<br>Продуктовый дизайнер</h1>
+      <p class="hero__description">Более 7&nbsp;лет работала в&nbsp;коммуникационном дизайне, последний год сфокусировалась <br class="desktop-break">на&nbsp;проектировании интерфейсов, опираюсь на&nbsp;данные, пользовательские сценарии</p>
+      <div class="hero__contacts">
+        <a href="https://t.me/MaryGrishko" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <img src="assets/product-designer-marya/contact-dot-1.svg" width="8" height="8" alt="">
+        <span class="hero__email">E‑mail</span>
+        <img src="assets/product-designer-marya/contact-dot-2.svg" width="8" height="8" alt="">
+        <span class="hero__cv">CV</span>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="cases" id="projects" aria-label="Избранные проекты">
+        <article class="case case--vkusmil">
+          <a class="case__body" href="vkusmil-case.html" aria-labelledby="vkusmil-title" data-hover-preview>
+            <div class="case__copy">
+              <h2 class="case__title" id="vkusmil-title">Как объяснить сложный продукт через&nbsp;интерфейс</h2>
+              <p class="case__subtitle">«Конструктор меню» от&nbsp;ВкусМил</p>
+              <ul class="case__tags" aria-label="Темы проекта">
+                <li>В2С</li><li>Отрисовка UI приложения</li><li>FoodTech</li><li>UX‑аудит</li>
+              </ul>
+            </div>
+            <div class="case__motion" aria-hidden="true">
+              <video data-src="assets/product-designer-marya/vkusmil-hover.mp4" width="1298" height="674" preload="none" muted playsinline loop></video>
+            </div>
+            <div class="case__art">
+              <div class="mockup mockup--vkusmil">
+                <img class="mockup__device" src="assets/product-designer-marya/vkusmil-device.png" width="388" height="631" alt="">
+                <div class="mockup__viewport">
+                  <img class="mockup__screen" src="assets/product-designer-marya/vkusmil-screen.png" width="750" height="1624" alt="Экран ВкусМил с&nbsp;выбором наборов блюд">
+                </div>
+              </div>
+              <img class="case__pointer case__pointer--hand" src="assets/product-designer-marya/vkusmil-hand.svg" alt="">
+            </div>
+          </a>
+        </article>
+
+        <article class="case case--waypoint">
+          <a class="case__body" href="waypoint-case.html" aria-labelledby="waypoint-title" data-hover-preview>
+            <div class="case__copy">
+              <h2 class="case__title" id="waypoint-title"><span class="case__line">Сервис‑агрегатор для&nbsp;поиска мест</span> <span class="case__line">отдыха в&nbsp;аэропорту</span></h2>
+              <p class="case__subtitle"><span class="case__line">Как снизить тревогу</span> <span class="case__line">пользователя во&nbsp;время</span> <span class="case__line">задержек рейсов</span></p>
+              <ul class="case__tags" aria-label="Темы проекта">
+                <li>В2С</li><li>Отрисовка UI сайта</li><li>TravelTech</li><li>UX‑аудит</li>
+              </ul>
+            </div>
+            <div class="case__motion" aria-hidden="true">
+              <video data-src="assets/product-designer-marya/cases/waypoint/cover-video-02case.mp4" width="1296" height="674" preload="none" muted playsinline loop></video>
+            </div>
+            <div class="case__art">
+              <div class="mockup mockup--waypoint">
+                <img class="mockup__device" src="assets/product-designer-marya/waypoint-device.png" width="735" height="448" alt="" loading="lazy">
+                <div class="mockup__viewport">
+                  <img class="mockup__screen" src="assets/product-designer-marya/waypoint-screen.png" width="2880" height="2656" alt="Интерфейс Way Point с&nbsp;поиском места отдыха перед вылетом" loading="lazy">
+                </div>
+              </div>
+              <img class="case__pointer case__pointer--arrow" src="assets/product-designer-marya/waypoint-pointer.svg" alt="">
+            </div>
+          </a>
+        </article>
+
+        <article class="case case--concepts" aria-labelledby="concepts-title">
+          <a class="case__body" href="ui-concepts.html" aria-labelledby="concepts-title">
+            <div class="case__copy"><h2 class="case__title" id="concepts-title">UI‑концепции</h2></div>
+            <div class="case__art">
+              <div class="mockup mockup--concept-phone">
+                <img class="mockup__device" src="assets/product-designer-marya/concept-mobile-device.png" width="271" height="412" alt="" loading="lazy">
+                <div class="mockup__viewport">
+                  <img class="mockup__screen" src="assets/product-designer-marya/concept-mobile-screen.png" width="804" height="1748" alt="Мобильная концепция сервиса космических событий Sky Flow" loading="lazy">
+                </div>
+              </div>
+              <div class="mockup mockup--concept-tablet">
+                <img class="mockup__device" src="assets/product-designer-marya/concept-dashboard-device.png" width="845" height="523" alt="" loading="lazy">
+                <div class="mockup__viewport">
+                  <img class="mockup__screen" src="assets/product-designer-marya/concept-dashboard-screen.png" width="1440" height="1053" alt="Концепция панели с&nbsp;графиками по&nbsp;контрактам и&nbsp;сделкам" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </a>
+        </article>
+      </section>
+    </div>
+
+    <div class="wrap skills">
+      <section class="skills__group" aria-labelledby="hard-skills">
+        <h2 class="section-title" id="hard-skills" lang="en">Hard skills</h2>
+        <ul class="skills__list">
+          <li class="skill">
+            <img src="assets/product-designer-marya/skill-figma.svg" width="40" height="40" alt="">
+            <h3>Figma</h3>
+            <p>Компоненты, варианты, переменные и&nbsp;стили. Auto Layout, дизайн‑системы, анимация прототипов и&nbsp;плагины</p>
+          </li>
+          <li class="skill">
+            <img src="assets/product-designer-marya/skill-ux.svg" width="40" height="40" alt="">
+            <h3>UX</h3>
+            <p>Анализ конкурентов, анкеты и&nbsp;интервью. User Flow, информационная архитектура, CJM и&nbsp;UX‑тесты</p>
+          </li>
+          <li class="skill">
+            <img src="assets/product-designer-marya/skill-ui.svg" width="40" height="40" alt="">
+            <h3>UI</h3>
+            <p>Крепкая база графического дизайна и&nbsp;насмотренность. Знание композиции, типографики и&nbsp;колористики</p>
+          </li>
+        </ul>
+      </section>
+      <section class="skills__group" aria-labelledby="soft-skills">
+        <h2 class="section-title" id="soft-skills" lang="en">Soft skills</h2>
+        <ul class="skills__list">
+          <li class="skill">
+            <img src="assets/product-designer-marya/skill-learning.svg" width="40" height="40" alt="">
+            <h3>Обучение и&nbsp;критика</h3>
+            <p>Быстро учусь и&nbsp;стремлюсь к&nbsp;развитию. Открыта к&nbsp;новому, гибко работаю с&nbsp;изменениями и&nbsp;критикой</p>
+          </li>
+          <li class="skill">
+            <img src="assets/product-designer-marya/skill-team.svg" width="40" height="40" alt="">
+            <h3>Работа в&nbsp;команде</h3>
+            <p>Работаю в&nbsp;продуктовой команде. Соблюдаю дедлайны, обсуждаю решения и&nbsp;умею договариваться</p>
+          </li>
+          <li class="skill">
+            <img src="assets/product-designer-marya/skill-empathy.svg" width="40" height="40" alt="">
+            <h3>Эмпатия к&nbsp;пользователю</h3>
+            <p>Нахожу удобные для&nbsp;пользователя решения. Понимаю бизнес‑процессы и&nbsp;значимость метрик для&nbsp;компании</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="wrap education" aria-labelledby="education-title">
+      <h2 class="section-title" id="education-title">Образование</h2>
+      <dl class="education__list">
+        <div class="education__row">
+          <dt>2026</dt>
+          <dd>
+            <p class="education__program">Курс «Продуктовый дизайн»</p>
+            <p class="education__school">FormFactor</p>
+          </dd>
+        </div>
+        <div class="education__row">
+          <dt>2016 <span>—</span> 2020</dt>
+          <dd>
+            <p class="education__program">Графический дизайнер (бакалавриат)</p>
+            <p class="education__school">Национальный исследовательский университет «Московский Институт Электронной Техники»</p>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="about-title">
+      <div class="wrap about">
+        <h2 class="section-title" id="about-title">За&nbsp;пределами макетов</h2>
+        <p>Зеленоград — мой город с&nbsp;рождения и&nbsp;по&nbsp;любви, но&nbsp;путешествовать и&nbsp;смотреть, как живут <br class="desktop-break">в&nbsp;других местах, люблю не&nbsp;меньше. Рисую с&nbsp;детства, закончила художественную школу. Когда не&nbsp;дизайню, занимаюсь в&nbsp;зале, играю в&nbsp;видеоигры, занимаюсь вокалом, выступаю на&nbsp;концертах и&nbsp;осваиваю экстремальные техники. Котомать рыжего вислоухого кота</p>
+      </div>
+      <div class="polaroids">
+        <figure class="polaroid polaroid--rome"><img src="assets/product-designer-marya/rome.png" width="3024" height="4032" alt="Мария на&nbsp;фоне Колизея" loading="lazy"></figure>
+        <figure class="polaroid polaroid--cat"><img src="assets/product-designer-marya/cat.png" width="940" height="1280" alt="Рыжий вислоухий кот" loading="lazy"></figure>
+        <figure class="polaroid polaroid--concert"><img src="assets/product-designer-marya/concert.png" width="590" height="1280" alt="Мария выступает на&nbsp;сцене с&nbsp;микрофоном" loading="lazy"></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap motion">
+    <div class="motion__copy">
+      <h2>Тут можно посмотреть мое портфолио по&nbsp;графическому и&nbsp;моушн‑дизайну</h2>
+      <p>Диджитал баннеры, наружная реклама, айдентика и&nbsp;другое</p>
+    </div>
+    <div class="motion__action">
+      <img class="motion__curve" src="assets/product-designer-marya/motion-curve.svg" width="297" height="110" alt="">
+      <a class="motion__link" href="https://marygrishkodesign.tilda.ws/2025" target="_blank" rel="noopener noreferrer">Графика и&nbsp;моушн<img src="assets/product-designer-marya/motion-arrow.svg" width="26" height="26" alt=""></a>
+    </div>
+  </footer>
+</body>
+</html>

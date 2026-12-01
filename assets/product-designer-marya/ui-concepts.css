@@ -1,0 +1,111 @@
+.story--concepts .story__body { --space: clamp(36px, 4.92cqw, 64px); }
+.concepts { display: grid; gap: var(--space); }
+.concept-card {
+  --unit: calc(100cqw / 1297);
+  min-width: 0;
+  overflow: hidden;
+  border-radius: clamp(20px, 3.08cqw, 40px);
+  background: var(--white);
+  color: var(--case-ink);
+}
+.concept-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: calc(152 * var(--unit));
+  padding: calc(54 * var(--unit)) calc(44 * var(--unit)) calc(60 * var(--unit));
+}
+.concept-card h2 {
+  font-size: clamp(18px, 2.46cqw, 32px);
+  font-weight: 600;
+  line-height: 1.1875;
+  letter-spacing: 0;
+}
+.concept-card--booking .concept-card__header,
+.concept-card--dashboard .concept-card__header {
+  min-height: calc(131 * var(--unit));
+  padding: calc(31 * var(--unit)) calc(31 * var(--unit)) calc(44 * var(--unit)) calc(42 * var(--unit));
+}
+.concept-card--dashboard .concept-card__header { padding-bottom: calc(53 * var(--unit)); }
+.concept-card__toggle {
+  flex: none;
+  min-height: 44px;
+  border: 0;
+  border-radius: 100px;
+  padding: calc(12 * var(--unit)) calc(24 * var(--unit));
+  background: var(--pink);
+  color: #fff;
+  font: 500 clamp(15px, 1.846cqw, 24px) / 1.3333 Onest, system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .concept-card__toggle:hover { background: #e83f91; }
+}
+.concept-stage { position: relative; isolation: isolate; }
+.concept-stage--booking { aspect-ratio: 1297 / 745; }
+.concept-stage--phones { aspect-ratio: 1297 / 840; }
+.concept-stage--dashboard { aspect-ratio: 1297 / 888; }
+.concept-screen {
+  position: absolute;
+  overflow: hidden;
+  border-radius: calc(42 * var(--unit));
+  box-shadow: 0 calc(17 * var(--unit)) calc(38 * var(--unit)) #0000001a,
+              0 calc(70 * var(--unit)) calc(70 * var(--unit)) #00000017,
+              0 calc(157 * var(--unit)) calc(94 * var(--unit)) #0000000d;
+}
+.concept-screen > img { width: 100%; height: auto; }
+.concept-screen--booking {
+  left: calc(78 * var(--unit));
+  top: 0;
+  width: calc(1142 * var(--unit));
+  height: calc(646 * var(--unit));
+}
+.concept-screen--booking > img {
+  position: absolute;
+  top: -.08%;
+  height: 201.65%;
+}
+.concept-screen--booking > img[data-before] { top: 0; height: 100%; object-fit: cover; }
+.concept-screen--dashboard {
+  left: calc(77 * var(--unit));
+  top: 0;
+  width: calc(1144 * var(--unit));
+  height: calc(817 * var(--unit));
+  border-radius: calc(32 * var(--unit));
+}
+.concept-screen--dashboard > img { position: absolute; top: -.89%; height: 102.39%; }
+.concept-screen--dashboard.is-before { height: calc(637 * var(--unit)); }
+.concept-screen--dashboard > img[data-before] { top: -.04%; height: 101.02%; }
+.concept-screen--phone { top: 0; width: calc(350 * var(--unit)); height: calc(758 * var(--unit)); }
+.concept-screen--phone > img { height: 100%; object-fit: cover; }
+.concept-screen--phone:nth-child(1) { left: calc(70 * var(--unit)); }
+.concept-screen--phone:nth-child(2) { left: calc(474 * var(--unit)); }
+.concept-screen--phone:nth-child(3) { left: calc(878 * var(--unit)); }
+/* Figma PNG exports include their original shadows; offsets keep the visible
+   350px screens in the same slots as the design, without stretching them. */
+.concept-skyflow-export { position: absolute; height: auto; max-width: none; }
+.concept-skyflow-export--event {
+  left: calc(349 * var(--unit));
+  top: calc(154 * var(--unit));
+  width: calc(594 * var(--unit));
+}
+.concept-skyflow-export--locations {
+  left: calc(755 * var(--unit));
+  top: calc(-21 * var(--unit));
+  width: calc(542 * var(--unit));
+}
+.concept-screen > img[hidden] { display: none; }
+@media (max-width: 720px) {
+  .concept-card__header,
+  .concept-card--booking .concept-card__header,
+  .concept-card--dashboard .concept-card__header {
+    min-height: 0;
+    padding: 22px 20px 26px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .concept-card__header h2 { flex: 1 1 240px; }
+  .concept-card__toggle { padding: 10px 18px; }
+}
