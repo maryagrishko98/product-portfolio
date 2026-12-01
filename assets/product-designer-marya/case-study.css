@@ -124,6 +124,8 @@
   .story__art--vertical-mobile > a { display: none; }
   .story__mobile-art { display: grid; gap: 28px; }
   .mobile-flow {
+    position: relative;
+    isolation: isolate;
     display: grid;
     gap: 28px;
     padding: 24px 20px;
@@ -142,10 +144,36 @@
   }
   .story .mobile-flow__label--after { background: var(--pink); }
   .mobile-flow__step { display: grid; gap: 20px; min-width: 0; }
-  .mobile-flow__step + .mobile-flow__step { padding-top: 28px; border-top: 1px solid #ffffff14; }
+  .mobile-flow__step + .mobile-flow__step { padding-top: 20px; }
   .mobile-flow__step > picture { display: block; width: min(100%, 300px); justify-self: center; }
   .mobile-flow__screen { display: block; width: 100%; height: auto; }
-  .mobile-flow__notes { display: grid; gap: 10px; }
+  .mobile-flow__notes { display: grid; gap: 10px; margin-inline: 8px; }
+  .story .mobile-flow__action {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 600;
+    text-align: center;
+  }
+  .mobile-flow__connection { display: none; }
+  .mobile-flow__arrows {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    color: var(--pink);
+    z-index: 1;
+  }
+  .mobile-flow__arrows path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
   .story .mobile-flow__note {
     margin: 0;
     padding: 16px;

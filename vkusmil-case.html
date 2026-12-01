@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#1a1919" media="(max-width: 720px)">
   <meta name="theme-color" content="#232222" media="(min-width: 721px)">
   <title>ВкусМил: конструктор меню — Мария Гришко</title>
-  <link rel="stylesheet" href="assets/product-designer-marya/portfolio.css?v=mobile-20261201c">
-  <link rel="stylesheet" href="assets/product-designer-marya/case-study.css?v=mobile-20261201c">
+  <link rel="stylesheet" href="assets/product-designer-marya/portfolio.css?v=mobile-20261201d">
+  <link rel="stylesheet" href="assets/product-designer-marya/case-study.css?v=mobile-20261201d">
   <script src="assets/product-designer-marya/image-viewer.js" defer></script>
+  <script src="assets/product-designer-marya/mobile-flow.js?v=20261201" defer></script>
 </head>
 <body>
   <!-- Figma: фрейм 96:943 -->
@@ -86,7 +87,31 @@
             <picture><source media="(min-width: 721px)" srcset="assets/product-designer-marya/cases/vkusmil/audit.png"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="2600" height="1598" alt="UX-аудит ВкусМил: выбор рациона, добавление сетов и&nbsp;оформление заказа с&nbsp;замечаниями" loading="lazy"></picture>
               <span class="story__zoom-hint">Увеличить схему</span>
           </a>
-        <div class="story__mobile-art"><section class="mobile-flow"><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/audit-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="271" height="577" alt="Исходный экран конструктора меню" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Пользователь не&nbsp;понимал, сколько сетов выбрать и&nbsp;на&nbsp;сколько дней оформить рацион</p><p class="mobile-flow__note mobile-flow__note--pink">В&nbsp;карточках много текста и&nbsp;лишней информации, из‑за&nbsp;чего пользователи хуже понимали состав предложения</p></div></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/audit-sets.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="269" height="574" alt="Исходный экран добавления сетов" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note mobile-flow__note--pink">Пользователь не&nbsp;видел собранный рацион целиком до&nbsp;этапа оформления</p></div></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/audit-cart.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="272" height="577" alt="Исходная корзина" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">После добавления сета пользователь сразу попадал в&nbsp;корзину, хотя это не&nbsp;соответствовало условиям заказа</p></div></div></section></div></figure>
+        <div class="story__mobile-art">
+          <section class="mobile-flow">
+          <div class="mobile-flow__step" data-flow-screen="audit-menu">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/audit-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="271" height="577" alt="Исходный экран конструктора меню" loading="lazy"></picture>
+          <p class="mobile-flow__action">Выбор рациона</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="audit-menu-0" data-flow-point="0.97 0.41" data-flow-side="left">Пользователь не понимал, сколько сетов выбрать и на сколько дней оформить рацион</p>
+          <p class="mobile-flow__note mobile-flow__note--pink" data-flow-note="audit-menu-1" data-flow-point="0.97 0.6" data-flow-side="right">В карточках много текста и лишней информации, из‑за чего пользователи хуже понимали состав предложения</p>
+          <p class="mobile-flow__note mobile-flow__note--pink" data-flow-note="audit-menu-2" data-flow-point="0.96 0.9" data-flow-side="left">Пользователь не видел собранный рацион целиком до этапа оформления</p>
+          </div>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="audit-sets">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/audit-sets.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="269" height="574" alt="Исходный экран добавления сетов" loading="lazy"></picture>
+          <p class="mobile-flow__action">Нажатие «Добавить»</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="audit-sets-0">После добавления сета пользователь сразу попадал в корзину, хотя это не соответствовало условиям заказа</p>
+          </div>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="audit-cart">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/audit-cart.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="272" height="577" alt="Исходная корзина" loading="lazy"></picture>
+          <p class="mobile-flow__action">Сет сразу оказывается в корзине</p>
+          </div>
+          <span class="mobile-flow__connection" data-flow-from="audit-sets" data-flow-start="0.94 0.95" data-flow-to="audit-cart" data-flow-end="0.97 0.36" data-flow-side="right" aria-hidden="true"></span>
+          </section>
+          </div></figure>
       </section>
 
       <section class="story__section">
@@ -121,7 +146,19 @@
               <picture><source media="(min-width: 721px)" srcset="assets/product-designer-marya/cases/vkusmil/ux-screens.png"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="592" height="591" alt="Список рационов и&nbsp;предложение разнообразить меню во&nbsp;время оформления" loading="lazy"></picture>
               <span class="story__zoom-hint">Увеличить схему</span>
             </a>
-          <div class="story__mobile-art"><section class="mobile-flow"><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/ux-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="274" height="587" alt="Список рационов до&nbsp;изменений" loading="lazy"></picture></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/ux-modal.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="275" height="587" alt="Модальное окно с&nbsp;предложением разнообразить меню" loading="lazy"></picture></div></section></div></figure>
+          <div class="story__mobile-art">
+          <section class="mobile-flow">
+          <div class="mobile-flow__step" data-flow-screen="ux-menu">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/ux-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="274" height="587" alt="Список рационов до изменений" loading="lazy"></picture>
+          <p class="mobile-flow__action">Нажатие «В корзину»</p>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="ux-modal">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/ux-modal.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="275" height="587" alt="Модальное окно с предложением разнообразить меню" loading="lazy"></picture>
+          <p class="mobile-flow__action">Дополнительный выбор перед заказом</p>
+          </div>
+          <span class="mobile-flow__connection" data-flow-from="ux-menu" data-flow-start="0.91 0.9" data-flow-to="ux-modal" data-flow-end="0.97 0.47" data-flow-side="right" aria-hidden="true"></span>
+          </section>
+          </div></figure>
           <div class="story__cluster">
             <div class="story__panel story__panel--white">
               <p class="story__accent">Сценарий прерывался несколькими модальными окнами, а&nbsp;информация на&nbsp;карточках не&nbsp;помогала понять состав сета и&nbsp;последствия его добавления.</p>
@@ -188,13 +225,60 @@
               <picture><source media="(min-width: 721px)" srcset="assets/product-designer-marya/cases/vkusmil/first-before.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1298" height="726" alt="Первая итерация, было: три экрана исходного сценария и&nbsp;комментарии" loading="lazy"></picture>
               <span class="story__zoom-hint">Увеличить схему</span>
             </a>
-          <div class="story__mobile-art"><section class="mobile-flow"><h3 class="mobile-flow__label">Было</h3><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-before-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="588" alt="Начальный экран прежнего сценария" loading="lazy"></picture></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-before-days.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="275" height="588" alt="Модальное окно выбора количества дней" loading="lazy"></picture></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-before-modal.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="275" height="588" alt="Модальное окно выбора сета" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note mobile-flow__note--pink">Сценарий прерывался несколькими модальными окнами, а&nbsp;информация на&nbsp;карточках не&nbsp;помогала понять состав сета и&nbsp;последствия его добавления</p><p class="mobile-flow__note">Этот выбор не&nbsp;нужен и&nbsp;перегружает сценарий</p><p class="mobile-flow__note">Пользователь оказывается на&nbsp;экране выбора сетов</p><p class="mobile-flow__note">Пользователя перекидывает в&nbsp;корзину, где добавлен пустой рацион</p></div></div></section></div></figure>
+          <div class="story__mobile-art">
+          <section class="mobile-flow">
+          <h3 class="mobile-flow__label">Было</h3>
+          <div class="mobile-flow__step" data-flow-screen="first-before-menu">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-before-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="588" alt="Начальный экран прежнего сценария" loading="lazy"></picture>
+          <p class="mobile-flow__action">Нажатие «В корзину»</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note mobile-flow__note--pink" data-flow-note="first-before-menu-0" data-flow-point="0.98 0.6" data-flow-side="left">Сценарий прерывался несколькими модальными окнами, а информация на карточках не помогала понять состав сета и последствия его добавления</p>
+          </div>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="first-before-days">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-before-days.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="275" height="588" alt="Модальное окно выбора количества дней" loading="lazy"></picture>
+          <p class="mobile-flow__action">Выбор дней → «Продолжить»</p>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="first-before-modal">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-before-modal.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="275" height="588" alt="Модальное окно выбора сета" loading="lazy"></picture>
+          <p class="mobile-flow__action">Два действия — два разных перехода</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="first-before-modal-0" data-flow-point="0.98 0.53" data-flow-side="left">Этот выбор не нужен и перегружает сценарий</p>
+          <p class="mobile-flow__note" data-flow-note="first-before-modal-1" data-flow-point="0.91 0.83" data-flow-side="right" data-flow-direction="from-screen">«Выбрать сет» — пользователь оказывается на экране выбора сетов</p>
+          <p class="mobile-flow__note" data-flow-note="first-before-modal-2" data-flow-point="0.91 0.91" data-flow-side="left" data-flow-direction="from-screen">«Нет, спасибо» — пользователь попадает в корзину с пустым рационом</p>
+          </div>
+          </div>
+          <span class="mobile-flow__connection" data-flow-from="first-before-menu" data-flow-start="0.91 0.9" data-flow-to="first-before-days" data-flow-end="0.97 0.76" data-flow-side="right" aria-hidden="true"></span>
+          <span class="mobile-flow__connection" data-flow-from="first-before-days" data-flow-start="0.91 0.87" data-flow-to="first-before-modal" data-flow-end="0.97 0.53" data-flow-side="right" aria-hidden="true"></span>
+          </section>
+          </div></figure>
           <figure class="story__art story__art--vertical-mobile">
             <a href="assets/product-designer-marya/cases/vkusmil/first-after.png" target="_blank" rel="noopener" aria-label="Увеличить: Первая итерация, стало: укороченный онбординг и&nbsp;переход к&nbsp;выбору сетов" title="Увеличить иллюстрацию">
               <picture><source media="(min-width: 721px)" srcset="assets/product-designer-marya/cases/vkusmil/first-after.png"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1298" height="726" alt="Первая итерация, стало: укороченный онбординг и&nbsp;переход к&nbsp;выбору сетов" loading="lazy"></picture>
               <span class="story__zoom-hint">Увеличить схему</span>
             </a>
-          <div class="story__mobile-art"><section class="mobile-flow"><h3 class="mobile-flow__label mobile-flow__label--after">Стало</h3><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-after-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="579" alt="Сокращённый стартовый экран" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Сократила стартовый экран, вынесла основные условия заказа в&nbsp;информационный блок</p><p class="mobile-flow__note mobile-flow__note--pink">В&nbsp;карточках много текста и&nbsp;лишней информации, из‑за&nbsp;чего пользователи хуже понимали состав предложения</p></div></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-after-sets.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="272" height="575" alt="Выбор сетов после первой итерации" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note mobile-flow__note--pink">Написала короткое описание механики рациона в&nbsp;подзаголовок</p><p class="mobile-flow__note">Добавила кнопку быстрого перехода в&nbsp;корзину</p></div></div></section></div></figure>
+          <div class="story__mobile-art">
+          <section class="mobile-flow">
+          <h3 class="mobile-flow__label mobile-flow__label--after">Стало</h3>
+          <div class="mobile-flow__step" data-flow-screen="first-after-menu">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-after-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="579" alt="Сокращённый стартовый экран" loading="lazy"></picture>
+          <p class="mobile-flow__action">Нажатие «Собрать меню»</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="first-after-menu-0" data-flow-point="0.93 0.27" data-flow-side="left">Сократила стартовый экран, вынесла основные условия заказа в информационный блок</p>
+          <p class="mobile-flow__note mobile-flow__note--pink" data-flow-note="first-after-menu-1" data-flow-point="0.93 0.27" data-flow-side="right">В карточках много текста и лишней информации, из‑за чего пользователи хуже понимали состав предложения</p>
+          </div>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="first-after-sets">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-after-sets.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="272" height="575" alt="Выбор сетов после первой итерации" loading="lazy"></picture>
+          <p class="mobile-flow__action">Выбор сетов и переход в корзину</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note mobile-flow__note--pink" data-flow-note="first-after-sets-0" data-flow-point="0.92 0.17" data-flow-side="left">Написала короткое описание механики рациона в подзаголовок</p>
+          <p class="mobile-flow__note" data-flow-note="first-after-sets-1" data-flow-point="0.91 0.91" data-flow-side="right">Добавила кнопку быстрого перехода в корзину</p>
+          </div>
+          </div>
+          <span class="mobile-flow__connection" data-flow-from="first-after-menu" data-flow-start="0.91 0.91" data-flow-to="first-after-sets" data-flow-end="0.97 0.16" data-flow-side="right" aria-hidden="true"></span>
+          </section>
+          </div></figure>
         </div>
       </section>
 
@@ -225,7 +309,26 @@
             <picture><source media="(min-width: 721px)" srcset="assets/product-designer-marya/cases/vkusmil/first-test.png"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1298" height="705" alt="Проблемы, замеченные на&nbsp;тесте первой итерации: подсказка и&nbsp;выбор сетов" loading="lazy"></picture>
               <span class="story__zoom-hint">Увеличить схему</span>
           </a>
-        <div class="story__mobile-art"><section class="mobile-flow"><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-test-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="577" alt="Проверка информационной подсказки" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Информационный блок объясняет отдельные условия, но&nbsp;не&nbsp;весь сценарий</p><p class="mobile-flow__note mobile-flow__note--pink">Без&nbsp;визуальных этапов пользователь не&nbsp;понимает последовательность сборки</p></div></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-test-sets.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="272" height="576" alt="Проверка экрана выбора сетов" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">На&nbsp;экране виден только один сет — продолжение списка неочевидно</p><p class="mobile-flow__note">Быстрый переход в&nbsp;корзину появился, но&nbsp;кнопка не&nbsp;показывает прогресс и&nbsp;состав заказа</p></div></div></section></div></figure>
+        <div class="story__mobile-art">
+          <section class="mobile-flow">
+          <div class="mobile-flow__step" data-flow-screen="first-test-menu">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-test-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="577" alt="Проверка информационной подсказки" loading="lazy"></picture>
+          <p class="mobile-flow__action">Подсказка об условиях заказа</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="first-test-menu-0" data-flow-point="0.93 0.28" data-flow-side="left">Информационный блок объясняет отдельные условия, но не весь сценарий</p>
+          <p class="mobile-flow__note mobile-flow__note--pink" data-flow-note="first-test-menu-1" data-flow-point="0.93 0.28" data-flow-side="right">Без визуальных этапов пользователь не понимает последовательность сборки</p>
+          </div>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="first-test-sets">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/first-test-sets.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="272" height="576" alt="Проверка экрана выбора сетов" loading="lazy"></picture>
+          <p class="mobile-flow__action">Добавление сетов и итог заказа</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="first-test-sets-0" data-flow-point="0.97 0.43" data-flow-side="left">На экране виден только один сет — продолжение списка неочевидно</p>
+          <p class="mobile-flow__note" data-flow-note="first-test-sets-1" data-flow-point="0.94 0.91" data-flow-side="right">Быстрый переход в корзину появился, но кнопка не показывает прогресс и состав заказа</p>
+          </div>
+          </div>
+          </section>
+          </div></figure>
         <div class="story__panel story__panel--white story__callout">
           <p>Первая итерация улучшила доступ к&nbsp;основному действию, но&nbsp;не&nbsp;сформировала у&nbsp;пользователя целостного понимания процесса. Она показала, что сокращение информации само по&nbsp;себе не&nbsp;делает сложный продукт понятнее: пользователю важно не&nbsp;только увидеть основное действие, но&nbsp;и&nbsp;заранее понять весь путь и&nbsp;своё текущее положение в&nbsp;нём.</p>
         </div>
@@ -244,13 +347,57 @@
               <picture><source media="(min-width: 721px)" srcset="assets/product-designer-marya/cases/vkusmil/second-onboarding.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="2596" height="1452" alt="Вторая итерация: пояснение этапов сборки до&nbsp;и&nbsp;после изменения" loading="lazy"></picture>
               <span class="story__zoom-hint">Увеличить схему</span>
             </a>
-          <div class="story__mobile-art"><section class="mobile-flow"><h3 class="mobile-flow__label">Было</h3><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/onboarding-before.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="277" height="586" alt="Онбординг до&nbsp;второй итерации" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Крупный заголовок и&nbsp;визуал из&nbsp;«сборки» сетов в&nbsp;корзину не&nbsp;считывается пользователем</p></div></div></section><section class="mobile-flow"><h3 class="mobile-flow__label mobile-flow__label--after">Стало</h3><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/onboarding-after.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="277" height="586" alt="Онбординг после второй итерации" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Появилась наглядная последовательность этапов сборки</p></div></div></section></div></figure>
+          <div class="story__mobile-art">
+          <section class="mobile-flow">
+          <h3 class="mobile-flow__label">Было</h3>
+          <div class="mobile-flow__step" data-flow-screen="onboarding-before">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/onboarding-before.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="277" height="586" alt="Онбординг до второй итерации" loading="lazy"></picture>
+          <p class="mobile-flow__action">Знакомство с конструктором</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="onboarding-before-0" data-flow-point="0.96 0.49" data-flow-side="left">Крупный заголовок и визуал из «сборки» сетов в корзину не считывается пользователем</p>
+          </div>
+          </div>
+          </section>
+          <section class="mobile-flow">
+          <h3 class="mobile-flow__label mobile-flow__label--after">Стало</h3>
+          <div class="mobile-flow__step" data-flow-screen="onboarding-after">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/onboarding-after.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="277" height="586" alt="Онбординг после второй итерации" loading="lazy"></picture>
+          <p class="mobile-flow__action">Пояснение шагов сборки</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="onboarding-after-0" data-flow-point="0.95 0.47" data-flow-side="right">Появилась наглядная последовательность этапов сборки</p>
+          </div>
+          </div>
+          </section>
+          </div></figure>
           <figure class="story__art story__art--vertical-mobile">
             <a href="assets/product-designer-marya/cases/vkusmil/second-cart.webp" target="_blank" rel="noopener" aria-label="Увеличить: Вторая итерация: старое и&nbsp;новое оформление заказа в&nbsp;корзине" title="Увеличить иллюстрацию">
               <picture><source media="(min-width: 721px)" srcset="assets/product-designer-marya/cases/vkusmil/second-cart.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="2596" height="1452" alt="Вторая итерация: старое и&nbsp;новое оформление заказа в&nbsp;корзине" loading="lazy"></picture>
               <span class="story__zoom-hint">Увеличить схему</span>
             </a>
-          <div class="story__mobile-art"><section class="mobile-flow"><h3 class="mobile-flow__label">Было</h3><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/cart-before.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="277" height="586" alt="Корзина до&nbsp;второй итерации" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Нет понимания, что за&nbsp;позиция «Конструктор меню» в&nbsp;корзине</p><p class="mobile-flow__note">Кнопка «Добавить рацион» нарушает логику уже собранного заказа</p></div></div></section><section class="mobile-flow"><h3 class="mobile-flow__label mobile-flow__label--after">Стало</h3><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/cart-after.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="277" height="586" alt="Корзина после второй итерации" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Упростила корзину, перенесла цену за&nbsp;сборку Конструктора в&nbsp;привычный пользователю тотал</p><p class="mobile-flow__note">Сервисный сбор — 99 ₽/день</p></div></div></section></div></figure>
+          <div class="story__mobile-art">
+          <section class="mobile-flow">
+          <h3 class="mobile-flow__label">Было</h3>
+          <div class="mobile-flow__step" data-flow-screen="cart-before">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/cart-before.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="277" height="586" alt="Корзина до второй итерации" loading="lazy"></picture>
+          <p class="mobile-flow__action">Состав заказа и добавление рациона</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="cart-before-0" data-flow-point="0.96 0.35" data-flow-side="left">Нет понимания, что за позиция «Конструктор меню» в корзине</p>
+          <p class="mobile-flow__note" data-flow-note="cart-before-1" data-flow-point="0.93 0.68" data-flow-side="right">Кнопка «Добавить рацион» нарушает логику уже собранного заказа</p>
+          </div>
+          </div>
+          </section>
+          <section class="mobile-flow">
+          <h3 class="mobile-flow__label mobile-flow__label--after">Стало</h3>
+          <div class="mobile-flow__step" data-flow-screen="cart-after">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/cart-after.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="277" height="586" alt="Корзина после второй итерации" loading="lazy"></picture>
+          <p class="mobile-flow__action">Новая структура корзины</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="cart-after-0" data-flow-point="0.97 0.34" data-flow-side="right">Упростила корзину, перенесла цену за сборку Конструктора в привычный пользователю тотал</p>
+          <p class="mobile-flow__note" data-flow-note="cart-after-1">Сервисный сбор — 99 ₽/день</p>
+          </div>
+          </div>
+          </section>
+          </div></figure>
         </div>
       </section>
 
@@ -281,7 +428,26 @@
             <picture><source media="(min-width: 721px)" srcset="assets/product-designer-marya/cases/vkusmil/second-test.png"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="2596" height="1410" alt="Результаты проверки второго прототипа: выбор количества дней и&nbsp;представление полного рациона" loading="lazy"></picture>
               <span class="story__zoom-hint">Увеличить схему</span>
           </a>
-        <div class="story__mobile-art"><section class="mobile-flow"><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/second-test-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="578" alt="Проверка ценности продукта на&nbsp;стартовом экране" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Новые пользователи при&nbsp;первом касании всё ещё не&nbsp;считывают ценность продукта</p></div></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/second-test-cart.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="272" height="578" alt="Проверка корзины и&nbsp;количества дней" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Контрол выбора дней не&nbsp;распознаётся без&nbsp;пояснения</p><p class="mobile-flow__note">Пользователь видит выбранные сеты, но&nbsp;не&nbsp;понимает, что и&nbsp;в&nbsp;какой день получит</p><p class="mobile-flow__note">Не&nbsp;хватает закреплённого итога заказа и&nbsp;понятного перехода к&nbsp;оплате</p></div></div></section></div></figure>
+        <div class="story__mobile-art">
+          <section class="mobile-flow">
+          <div class="mobile-flow__step" data-flow-screen="second-test-menu">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/second-test-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="578" alt="Проверка ценности продукта на стартовом экране" loading="lazy"></picture>
+          <p class="mobile-flow__action">Ценность рациона на первом экране</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="second-test-menu-0" data-flow-point="0.94 0.39" data-flow-side="left">Новые пользователи при первом касании всё ещё не считывают ценность продукта</p>
+          </div>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="second-test-cart">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/second-test-cart.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="272" height="578" alt="Проверка корзины и количества дней" loading="lazy"></picture>
+          <p class="mobile-flow__action">Количество дней и состав заказа</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="second-test-cart-0" data-flow-point="0.77 0.35" data-flow-side="right">Контрол выбора дней не распознаётся без пояснения</p>
+          <p class="mobile-flow__note" data-flow-note="second-test-cart-1" data-flow-point="0.97 0.52" data-flow-side="left">Пользователь видит выбранные сеты, но не понимает, что и в какой день получит</p>
+          <p class="mobile-flow__note" data-flow-note="second-test-cart-2" data-flow-point="0.95 0.91" data-flow-side="right">Не хватает закреплённого итога заказа и понятного перехода к оплате</p>
+          </div>
+          </div>
+          </section>
+          </div></figure>
         <div class="story__panel story__panel--white story__callout">
           <p>Две итерации показали, что точечные изменения решали отдельные проблемы, но&nbsp;не&nbsp;помогали пользователю увидеть сценарий целиком. Сокращение текста делало интерфейс легче, наглядные этапы лучше объясняли механику, а&nbsp;новая структура корзины показывала выбранные сеты — однако пользователь всё ещё не&nbsp;понимал, сколько ему осталось выбрать, что именно он получит по&nbsp;дням и&nbsp;как перейти к&nbsp;завершению заказа.</p>
         </div>
@@ -300,7 +466,66 @@
             <picture><source media="(min-width: 721px)" srcset="assets/product-designer-marya/cases/vkusmil/final-screens.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="2596" height="4486" alt="Финальное решение ВкусМил: онбординг, экран выбора сетов и&nbsp;корзина" loading="lazy"></picture>
               <span class="story__zoom-hint">Увеличить схему</span>
           </a>
-        <div class="story__mobile-art"><section class="mobile-flow"><h3 class="mobile-flow__label">Онбординг</h3><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-onboarding.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Финальный стартовый экран" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Основные УТП рациона</p></div></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-steps.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Объяснение последовательности сборки" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Понятные шаги сборки</p><p class="mobile-flow__note">Дополнительная информация об&nbsp;условиях заказа</p><p class="mobile-flow__note">Пользователь оказывается на&nbsp;экране выбора количества дней</p></div></div></section><section class="mobile-flow"><h3 class="mobile-flow__label">Экран выбора сетов</h3><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-sets.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Финальный экран выбора сетов" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Фильтры отсортированы по&nbsp;приёмам пищи</p><p class="mobile-flow__note">На&nbsp;старте видно сразу 3 сета</p><p class="mobile-flow__note">Счётчик добавленных сетов и&nbsp;сумма питания в&nbsp;день</p></div></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-sets-disabled.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Состояние кнопки до&nbsp;завершения сборки" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Disabled кнопка до&nbsp;сборки для&nbsp;дополнительного фокуса на&nbsp;главном CTA — заказе еды</p></div></div></section><section class="mobile-flow"><h3 class="mobile-flow__label">Корзина</h3><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-cart.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Финальная корзина" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">Контрол изменён на&nbsp;количество сетов в&nbsp;день</p><p class="mobile-flow__note">CTA и&nbsp;цена закреплены внизу экрана и&nbsp;находятся в&nbsp;быстром доступе</p></div></div><div class="mobile-flow__step"><picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Индивидуальное меню по&nbsp;дням" loading="lazy"></picture><div class="mobile-flow__notes"><p class="mobile-flow__note">При&nbsp;нажатии на&nbsp;акцентную кнопку открывается индивидуальное меню на&nbsp;все дни, которое собрал пользователь</p></div></div></section></div></figure>
+        <div class="story__mobile-art">
+          <section class="mobile-flow">
+          <h3 class="mobile-flow__label">Онбординг</h3>
+          <div class="mobile-flow__step" data-flow-screen="final-onboarding">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-onboarding.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Финальный стартовый экран" loading="lazy"></picture>
+          <p class="mobile-flow__action">Нажатие «Как это работает?»</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="final-onboarding-0" data-flow-point="0.96 0.45" data-flow-side="left">Основные УТП рациона</p>
+          </div>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="final-steps">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-steps.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Объяснение последовательности сборки" loading="lazy"></picture>
+          <p class="mobile-flow__action">Шаги сборки → «Собрать меню»</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="final-steps-0" data-flow-point="0.96 0.39" data-flow-side="right">Понятные шаги сборки</p>
+          <p class="mobile-flow__note" data-flow-note="final-steps-1" data-flow-point="0.95 0.8" data-flow-side="left">Дополнительная информация об условиях заказа</p>
+          <p class="mobile-flow__note" data-flow-note="final-steps-2" data-flow-point="0.93 0.92" data-flow-side="right">Пользователь оказывается на экране выбора количества дней</p>
+          </div>
+          </div>
+          <span class="mobile-flow__connection" data-flow-from="final-onboarding" data-flow-start="0.67 0.84" data-flow-to="final-steps" data-flow-end="0.97 0.29" data-flow-side="right" aria-hidden="true"></span>
+          </section>
+          <section class="mobile-flow">
+          <h3 class="mobile-flow__label">Экран выбора сетов</h3>
+          <div class="mobile-flow__step" data-flow-screen="final-sets">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-sets.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Финальный экран выбора сетов" loading="lazy"></picture>
+          <p class="mobile-flow__action">Добавление сетов в корзину</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="final-sets-0" data-flow-point="0.96 0.19" data-flow-side="left">Фильтры отсортированы по приёмам пищи</p>
+          <p class="mobile-flow__note" data-flow-note="final-sets-1" data-flow-point="0.97 0.43" data-flow-side="right">На старте видно сразу 3 сета</p>
+          <p class="mobile-flow__note" data-flow-note="final-sets-2" data-flow-point="0.91 0.92" data-flow-side="left">Счётчик добавленных сетов и сумма питания в день</p>
+          </div>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="final-sets-disabled">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-sets-disabled.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Состояние кнопки до завершения сборки" loading="lazy"></picture>
+          <p class="mobile-flow__action">Состояние до начала сборки</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="final-sets-disabled-0" data-flow-point="0.91 0.92" data-flow-side="right">Disabled кнопка до сборки для дополнительного фокуса на главном CTA — заказе еды</p>
+          </div>
+          </div>
+          </section>
+          <section class="mobile-flow">
+          <h3 class="mobile-flow__label">Корзина</h3>
+          <div class="mobile-flow__step" data-flow-screen="final-cart">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-cart.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Финальная корзина" loading="lazy"></picture>
+          <p class="mobile-flow__action">Нажатие «Меню на каждый день»</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="final-cart-0" data-flow-point="0.78 0.4" data-flow-side="left">Контрол изменён на количество сетов в день</p>
+          <p class="mobile-flow__note" data-flow-note="final-cart-1" data-flow-point="0.93 0.92" data-flow-side="right">CTA и цена закреплены внизу экрана и находятся в быстром доступе</p>
+          </div>
+          </div>
+          <div class="mobile-flow__step" data-flow-screen="final-menu">
+          <picture><source media="(max-width: 720px)" srcset="assets/product-designer-marya/cases/vkusmil/mobile/final-menu.svg"><img class="mobile-flow__screen" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="273" height="584" alt="Индивидуальное меню по дням" loading="lazy"></picture>
+          <p class="mobile-flow__action">Просмотр собранного меню по дням</p>
+          <div class="mobile-flow__notes">
+          <p class="mobile-flow__note" data-flow-note="final-menu-0" data-flow-point="0.96 0.27" data-flow-side="right">При нажатии на акцентную кнопку открывается индивидуальное меню на все дни, которое собрал пользователь</p>
+          </div>
+          </div>
+          <span class="mobile-flow__connection" data-flow-from="final-cart" data-flow-start="0.91 0.72" data-flow-to="final-menu" data-flow-end="0.97 0.26" data-flow-side="right" aria-hidden="true"></span>
+          </section>
+          </div></figure>
         <p class="story__rule">В&nbsp;результате финальный сценарий получил:</p>
         <ol class="story__grid story__grid--four story__grid--roomy story__steps">
           <li class="story__step">
